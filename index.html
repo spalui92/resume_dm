@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharmistha Palui — Parchment Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+DW+Pica:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Petit+Formal+Script&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ══════════════════════════════════════════════
+   ROOT TOKENS
+══════════════════════════════════════════════ */
+:root {
+  --p0: #fdf6e8;       /* cream highlight */
+  --p1: #f5e9cc;       /* parchment base */
+  --p2: #ecdbb0;       /* parchment mid */
+  --p3: #dfc99a;       /* parchment shadow */
+  --p4: #c9ae7e;       /* aged crease */
+  --ink: #1c1005;      /* deep sepia ink */
+  --ink2: #2f1e0a;
+  --ink3: #4a3018;     /* faded ink */
+  --rust: #8b3a1a;
+  --rust2: #b04a22;
+  --ochre: #a07020;
+  --sepia: #6b4c24;
+  --sage: #556248;
+  --gold: #c8962a;
+  --gold2: #e0b040;
+  --border: rgba(100,70,20,0.25);
+  --shadow: rgba(60,30,0,0.18);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* ══════════════════════════════════════════════
+   GLOBAL OVERFLOW CONTAINMENT
+   Prevents any content from bleeding outside
+   the parchment edges on all screen sizes.
+══════════════════════════════════════════════ */
+
+/* Every text node wraps rather than overflows */
+* {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* Flex children must not push past their container */
+.header-left,
+.header-center,
+.header-right,
+.left-col,
+.main-col,
+.right-col,
+.body-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* All grid and flex containers are safe by default */
+.body-grid,
+.header,
+.vp-grid,
+.metric-strip,
+.sector-tags,
+.tools-wrap,
+.interests-cloud,
+.upskill-list,
+.skill-bar,
+.exp-bullets,
+.timeline,
+.contact-row,
+.header-stats {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Images and media never overflow */
+img, svg, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ensure the frame border never visually clips content —
+   content lives inside the safe inner padding zone */
+.header {
+  padding-left: max(44px, 4vw);
+  padding-right: max(44px, 4vw);
+}
+footer {
+  padding-left: max(44px, 4vw);
+  padding-right: max(44px, 4vw);
+}
+
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: #2a1d0e;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, #3d2910 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, #1a0e04 0%, transparent 50%),
+    repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(255,200,100,0.015) 60px, rgba(255,200,100,0.015) 61px);
+  min-height: 100vh;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--ink);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════════
+   FULL-BLEED PAGE — NO MARGINS
+══════════════════════════════════════════════ */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background:
+    /* Noise/grain texture via SVG */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    /* Subtle vignette */
+    radial-gradient(ellipse at 50% 50%, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* parchment texture overlay */
+.page::before {
+  content:'';
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.4 0.2' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.1  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* aged paper horizontal lines */
+.page::after {
+  content:'';
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background: repeating-linear-gradient(
+    transparent, transparent 34px,
+    rgba(140,100,40,0.045) 34px, rgba(140,100,40,0.045) 35px
+  );
+}
+
+/* ══════════════════════════════════════════════
+   DECORATIVE SVG LAYER
+══════════════════════════════════════════════ */
+.deco-layer {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  overflow:hidden;
+}
+
+/* corner flourishes */
+.corner {
+  position:absolute;
+  width:180px; height:180px;
+  opacity:0.13;
+}
+.corner-tl { top:0; left:0; }
+.corner-tr { top:0; right:0; transform: scaleX(-1); }
+.corner-bl { bottom:0; left:0; transform: scaleY(-1); }
+.corner-br { bottom:0; right:0; transform: scale(-1,-1); }
+
+/* full-width decorative border frame */
+.frame-border {
+  position:absolute; inset:14px; z-index:2; pointer-events:none;
+  border: 1.5px solid rgba(100,65,20,0.22);
+  box-shadow: inset 0 0 0 5px rgba(100,65,20,0.06), inset 0 0 0 8px rgba(100,65,20,0.04);
+}
+.frame-border::before {
+  content:'';
+  position:absolute; inset:5px;
+  border: 1px solid rgba(100,65,20,0.15);
+}
+
+/* ══════════════════════════════════════════════
+   HEADER BANNER — full width
+══════════════════════════════════════════════ */
+.header {
+  position: relative; z-index:10;
+  width:100%;
+  padding: 52px 80px 36px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 40px;
+  align-items: center;
+  border-bottom: none;
+}
+
+.header::after {
+  content:'';
+  position:absolute; bottom:0; left:60px; right:60px;
+  height:1px;
+  background: linear-gradient(90deg, transparent, var(--p4) 20%, var(--ochre) 50%, var(--p4) 80%, transparent);
+}
+
+/* left credential block */
+.header-left {
+  display:flex; flex-direction:column; gap:10px;
+  align-items:flex-start;
+}
+
+.header-tagline {
+  font-family: 'IM Fell DW Pica', serif;
+  font-style:italic;
+  font-size:15px;
+  color: var(--sepia);
+  letter-spacing:0.06em;
+  opacity:0.8;
+}
+
+.header-stats {
+  display:flex; flex-direction:column; gap:6px;
+  margin-top:4px;
+}
+
+.stat-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-size:13.5px;
+  color: var(--ink3);
+  display:flex; align-items:center; gap:8px;
+  letter-spacing:0.02em;
+}
+.stat-line::before {
+  content:'❧';
+  color: var(--rust);
+  font-size:12px;
+  opacity:0.7;
+}
+
+/* center name block */
+.header-center {
+  text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+
+.name-top-ornament {
+  font-size:22px;
+  color: var(--ochre);
+  opacity:0.5;
+  letter-spacing:0.3em;
+  margin-bottom:4px;
+}
+
+.name-script {
+  font-family: 'Petit Formal Script', cursive;
+  font-size: 58px;
+  color: var(--ink);
+  line-height:1.05;
+  text-shadow: 1px 2px 8px rgba(60,30,0,0.18), 0 0 1px rgba(0,0,0,0.3);
+  letter-spacing: 0.01em;
+}
+
+.name-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--sepia);
+  margin-top:4px;
+  opacity:0.75;
+}
+
+.header-divider {
+  display:flex; align-items:center; gap:10px;
+  margin:8px 0;
+  width:100%;
+  max-width:340px;
+}
+.header-divider::before,
+.header-divider::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background: linear-gradient(90deg, transparent, var(--p4));
+}
+.header-divider::before { background: linear-gradient(90deg, transparent, var(--p4)); }
+.header-divider::after { background: linear-gradient(90deg, var(--p4), transparent); }
+.header-divider span {
+  font-size:16px; color:var(--ochre); opacity:0.6;
+}
+
+.contact-row {
+  display:flex; gap:18px; flex-wrap:wrap; justify-content:center;
+  font-family:'IM Fell DW Pica', serif;
+  font-size:13px;
+  color: var(--sepia);
+  font-style:italic;
+}
+.contact-item {
+  display:flex; align-items:center; gap:5px;
+}
+.contact-item .ci-icon {
+  font-size:11px; opacity:0.6;
+}
+
+/* right side — stamp + location block */
+.header-right {
+  display:flex; flex-direction:column; align-items:flex-end; gap:14px;
+}
+
+.postmark {
+  width:96px; height:116px;
+  border:2px solid var(--p4);
+  background: linear-gradient(145deg, var(--p0), var(--p2) 60%, var(--p3));
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  padding: 10px 6px;
+  position:relative;
+  box-shadow: 1px 2px 10px var(--shadow), inset 0 1px 2px rgba(255,240,200,0.5);
+  outline: 4px solid var(--p4);
+  outline-offset:-8px;
+}
+.postmark::after {
+  content:'';
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 8px, rgba(100,65,20,0.035) 8px, rgba(100,65,20,0.035) 9px);
+  pointer-events:none;
+}
+/* top rule line */
+.postmark::before {
+  content:'';
+  position:absolute; top:18px; left:10px; right:10px;
+  height:1px;
+  background: linear-gradient(90deg, transparent, var(--rust) 30%, var(--rust) 70%, transparent);
+  opacity:0.25;
+  z-index:3;
+}
+.pm-header {
+  font-family:'Cinzel Decorative', serif;
+  font-size:5.5px; color:var(--rust); text-align:center;
+  letter-spacing:0.18em; text-transform:uppercase; line-height:1;
+  position:relative; z-index:2;
+  width:100%;
+}
+.pm-divider {
+  width:70%; height:1px;
+  background: linear-gradient(90deg, transparent, var(--rust) 30%, var(--rust) 70%, transparent);
+  opacity:0.3;
+  position:relative; z-index:2;
+  flex-shrink:0;
+}
+.pm-monogram {
+  font-family:'Petit Formal Script', cursive;
+  font-size:26px; color:var(--rust); font-weight:400;
+  position:relative; z-index:2;
+  line-height:1;
+  text-shadow: 0 1px 3px rgba(139,58,26,0.2);
+}
+.pm-year-line {
+  font-family:'Cinzel', serif;
+  font-size:7px; color:var(--rust); text-align:center;
+  letter-spacing:0.22em; text-transform:uppercase;
+  position:relative; z-index:2;
+  opacity:0.85;
+}
+.pm-location {
+  font-family:'Cinzel Decorative', serif;
+  font-size:5px; color:var(--rust); text-align:center;
+  letter-spacing:0.14em; text-transform:uppercase; line-height:1;
+  position:relative; z-index:2;
+  opacity:0.9;
+  width:100%;
+}
+
+.location-block {
+  font-family:'Cormorant Garamond', serif;
+  font-size:13px; color:var(--ink3);
+  text-align:right; line-height:1.8;
+  font-style:italic;
+}
+
+/* ══════════════════════════════════════════════
+   BODY GRID — three columns
+══════════════════════════════════════════════ */
+.body-grid {
+  display:grid;
+  grid-template-columns: 200px 1fr 230px;
+  gap:0;
+  position:relative; z-index:5;
+  min-height:calc(100vh - 220px);
+}
+
+/* vertical dividers */
+.body-grid::before,
+.body-grid::after {
+  content:'';
+  position:absolute;
+  top:30px; bottom:30px;
+  width:1px;
+  background: linear-gradient(180deg, transparent, var(--p4) 15%, var(--p4) 85%, transparent);
+}
+.body-grid::before { left: 200px; }
+.body-grid::after  { right: 230px; }
+
+/* ── LEFT COLUMN ────────────────────────────── */
+.left-col {
+  padding: 36px 24px;
+  display:flex; flex-direction:column; gap:28px;
+}
+
+/* ── MAIN COLUMN ────────────────────────────── */
+.main-col {
+  padding: 36px 40px;
+}
+
+/* ── RIGHT COLUMN ───────────────────────────── */
+.right-col {
+  padding: 36px 20px 36px 28px;
+  display:flex; flex-direction:column; gap:22px;
+}
+
+/* ══════════════════════════════════════════════
+   SECTION LABELS — calligraphy style
+══════════════════════════════════════════════ */
+.sec-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 8.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 12px;
+  display:flex; align-items:center; gap:10px;
+  opacity:0.85;
+}
+.sec-label::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background: linear-gradient(90deg, var(--rust) 0%, transparent 100%);
+  opacity:0.3;
+}
+
+/* ══════════════════════════════════════════════
+   LEFT COLUMN COMPONENTS
+══════════════════════════════════════════════ */
+
+/* Wax seal */
+.wax-seal {
+  width:72px; height:72px;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, #d4603f 0%, #8b3a1a 55%, #521508 100%);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 2px 4px 14px rgba(100,20,0,0.45), inset 0 1px 4px rgba(255,180,130,0.35);
+  align-self:center; margin:0 auto 4px;
+  position:relative;
+}
+.wax-seal::before {
+  content:'';
+  position:absolute; inset:-3px;
+  border-radius:50%;
+  border:1px solid rgba(120,50,20,0.3);
+}
+.ws-text {
+  font-family:'Cinzel Decorative', serif;
+  font-size:13px; font-weight:700;
+  color:rgba(255,240,215,0.92);
+  letter-spacing:0.05em;
+}
+
+/* Profile mini */
+.profile-block {
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  text-align:center;
+}
+.profile-title {
+  font-family:'Dancing Script', cursive;
+  font-size:17px;
+  color: var(--ink2);
+  font-weight:600;
+}
+.profile-tagline {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:11.5px;
+  color:var(--sepia);
+  font-style:italic;
+  line-height:1.6;
+  opacity:0.85;
+}
+
+/* Quick metrics */
+.metric-strip {
+  display:flex; flex-direction:column; gap:10px;
+}
+.metric-item {
+  display:flex; flex-direction:column; align-items:center;
+  padding:10px 8px;
+  background: rgba(100,65,20,0.05);
+  border:1px solid rgba(100,65,20,0.12);
+  position:relative;
+}
+.metric-num {
+  font-family:'Cinzel', serif;
+  font-size:22px;
+  font-weight:600;
+  color:var(--rust);
+  line-height:1;
+}
+.metric-label {
+  font-family:'Cormorant Garamond', serif;
+  font-size:11px;
+  color:var(--ink3);
+  font-style:italic;
+  text-align:center;
+  margin-top:3px;
+}
+
+/* Sector tags */
+.sector-tags {
+  display:flex; flex-direction:column; gap:6px;
+}
+.sector-tag {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:12px;
+  color:var(--ink2);
+  padding:5px 10px;
+  border-left:2px solid var(--ochre);
+  background: rgba(160,112,32,0.06);
+  font-style:italic;
+  letter-spacing:0.02em;
+}
+
+/* Timeline / timeline node */
+.timeline {
+  display:flex; flex-direction:column; gap:0;
+  position:relative;
+}
+.timeline::before {
+  content:'';
+  position:absolute; top:8px; bottom:8px; left:7px;
+  width:1px;
+  background: linear-gradient(180deg, transparent, var(--p4) 15%, var(--p4) 85%, transparent);
+}
+.tl-item {
+  display:flex; gap:14px; align-items:flex-start;
+  padding:0 0 18px 0;
+  position:relative;
+}
+.tl-dot {
+  width:14px; height:14px;
+  border-radius:50%;
+  border:2px solid var(--ochre);
+  background:var(--p1);
+  flex-shrink:0; margin-top:2px;
+  position:relative; z-index:2;
+}
+.tl-content {}
+.tl-year {
+  font-family:'Cinzel', serif;
+  font-size:10px;
+  color:var(--ochre);
+  letter-spacing:0.1em;
+  margin-bottom:2px;
+}
+.tl-role {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:13px;
+  color:var(--ink2);
+  font-style:italic;
+  font-weight:600;
+}
+.tl-org {
+  font-family:'Cormorant Garamond', serif;
+  font-size:12px;
+  color:var(--sepia);
+}
+
+/* Ink blot ornament */
+.ink-ornament {
+  text-align:center;
+  font-size:28px;
+  color:var(--ink3);
+  opacity:0.12;
+  line-height:1;
+  user-select:none;
+}
+
+/* ══════════════════════════════════════════════
+   MAIN COLUMN COMPONENTS
+══════════════════════════════════════════════ */
+
+/* Professional summary */
+.summary-block {
+  position:relative;
+  margin-bottom:28px;
+  padding:20px 24px;
+  background: rgba(100,65,20,0.04);
+  border:1px solid rgba(100,65,20,0.12);
+}
+.summary-block::before {
+  content:'"';
+  font-family:'Cinzel Decorative', serif;
+  font-size:80px;
+  color:var(--ochre);
+  opacity:0.12;
+  position:absolute;
+  top:-20px; left:10px;
+  line-height:1;
+}
+.summary-text {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:15.5px;
+  line-height:1.75;
+  color:var(--ink2);
+  font-style:italic;
+  position:relative; z-index:2;
+}
+.summary-sign {
+  font-family:'Dancing Script', cursive;
+  font-size:22px;
+  color:var(--rust);
+  margin-top:10px;
+  display:block;
+  text-align:right;
+  font-weight:600;
+}
+
+/* Section header */
+.main-sec {
+  margin-bottom:26px;
+}
+
+/* Experience entry */
+.exp-entry {
+  margin-bottom:22px;
+  position:relative;
+  padding-left:18px;
+}
+.exp-entry::before {
+  content:'';
+  position:absolute; left:0; top:5px; bottom:0;
+  width:2px;
+  background: linear-gradient(180deg, var(--rust) 0%, transparent 100%);
+  opacity:0.3;
+}
+
+.exp-header-row {
+  display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:8px;
+  margin-bottom:2px;
+}
+.exp-role {
+  font-family:'Cinzel', serif;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:0.04em;
+}
+.exp-period {
+  font-family:'Cormorant Garamond', serif;
+  font-size:12.5px;
+  font-style:italic;
+  color:var(--sepia);
+  opacity:0.75;
+}
+.exp-company {
+  font-family:'Dancing Script', cursive;
+  font-size:18px;
+  color:var(--rust);
+  font-weight:600;
+  margin-bottom:8px;
+  display:flex; align-items:center; gap:8px;
+}
+.exp-company::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background: linear-gradient(90deg, var(--rust), transparent);
+  opacity:0.2;
+  max-width:60px;
+}
+
+.exp-bullets {
+  list-style:none;
+  display:flex; flex-direction:column; gap:5px;
+}
+.exp-bullets li {
+  font-family:'Cormorant Garamond', serif;
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--ink2);
+  padding-left:16px;
+  position:relative;
+}
+.exp-bullets li::before {
+  content:'❧';
+  position:absolute; left:0;
+  color:var(--ochre);
+  font-size:11px;
+  top:2px;
+  opacity:0.7;
+}
+
+/* separator between entries */
+.exp-sep {
+  display:flex; align-items:center; gap:10px;
+  margin:14px 0;
+  opacity:0.35;
+}
+.exp-sep::before, .exp-sep::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background: var(--p4);
+}
+.exp-sep span {
+  font-size:14px; color:var(--ochre);
+}
+
+/* Value props */
+.vp-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:4px;
+}
+.vp-card {
+  padding:12px 14px;
+  background: rgba(100,65,20,0.04);
+  border:1px solid rgba(100,65,20,0.1);
+  border-left:3px solid var(--ochre);
+  position:relative;
+}
+.vp-num {
+  font-family:'Cinzel Decorative', serif;
+  font-size:9px;
+  color:var(--ochre);
+  letter-spacing:0.15em;
+  margin-bottom:4px;
+}
+.vp-text {
+  font-family:'Cormorant Garamond', serif;
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--ink2);
+  font-style:italic;
+}
+
+/* Philosophy */
+.philosophy-scroll {
+  position:relative;
+  padding:20px 30px;
+  margin:10px 0;
+  background: rgba(100,65,20,0.05);
+  border-top:2px solid var(--p4);
+  border-bottom:2px solid var(--p4);
+  text-align:center;
+}
+.phil-quote {
+  font-family:'Petit Formal Script', cursive;
+  font-size:20px;
+  color:var(--ink2);
+  line-height:1.6;
+}
+.phil-attr {
+  font-family:'Cinzel', serif;
+  font-size:9.5px;
+  letter-spacing:0.18em;
+  color:var(--sepia);
+  margin-top:8px;
+  text-transform:uppercase;
+  opacity:0.6;
+}
+
+/* Achievement */
+.achievement-ribbon {
+  display:flex; gap:16px; align-items:center;
+  padding:14px 18px;
+  background: linear-gradient(135deg, rgba(160,112,32,0.08), rgba(100,65,20,0.04));
+  border:1px solid rgba(160,112,32,0.2);
+  border-left:4px solid var(--gold);
+  position:relative;
+  overflow:hidden;
+}
+.achievement-ribbon::before {
+  content:'★';
+  position:absolute; right:16px; top:50%; transform:translateY(-50%);
+  font-size:48px;
+  color:var(--gold2);
+  opacity:0.1;
+}
+.ach-body {}
+.ach-title {
+  font-family:'Cinzel', serif;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ochre);
+  letter-spacing:0.06em;
+}
+.ach-meta {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:12px;
+  color:var(--sepia);
+  font-style:italic;
+  margin:3px 0;
+}
+.ach-desc {
+  font-family:'Cormorant Garamond', serif;
+  font-size:14px;
+  color:var(--ink2);
+  line-height:1.55;
+}
+
+/* ══════════════════════════════════════════════
+   RIGHT COLUMN COMPONENTS
+══════════════════════════════════════════════ */
+
+/* Skill bars */
+.skill-bar {
+  margin-bottom:9px;
+}
+.sb-header {
+  display:flex; justify-content:space-between;
+  font-family:'Cormorant Garamond', serif;
+  font-size:13px;
+  color:var(--ink2);
+  margin-bottom:4px;
+}
+.sb-pct {
+  font-family:'Cinzel', serif;
+  font-size:10px;
+  color:var(--ochre);
+  letter-spacing:0.1em;
+}
+.sb-track {
+  height:5px;
+  background: rgba(100,65,20,0.1);
+  border-radius:0;
+  position:relative;
+  overflow:hidden;
+}
+.sb-fill {
+  height:100%;
+  background: linear-gradient(90deg, var(--rust) 0%, var(--gold) 100%);
+  position:relative;
+}
+.sb-fill::after {
+  content:'';
+  position:absolute; right:0; top:0;
+  width:3px; height:100%;
+  background: rgba(255,255,255,0.5);
+}
+
+/* Tools */
+.tools-wrap {
+  display:flex; flex-wrap:wrap; gap:5px;
+}
+.tool-pip {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:11.5px;
+  color:var(--sepia);
+  font-style:italic;
+  padding:3px 8px;
+  border:1px solid rgba(100,65,20,0.18);
+  background: rgba(100,65,20,0.04);
+  white-space:nowrap;
+}
+
+/* Education */
+.edu-entry {
+  margin-bottom:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(100,65,20,0.1);
+}
+.edu-entry:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.edu-deg {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:13px;
+  color:var(--ink2);
+  font-weight:600;
+  line-height:1.3;
+}
+.edu-school {
+  font-family:'Cormorant Garamond', serif;
+  font-size:12px;
+  color:var(--sepia);
+  font-style:italic;
+  margin:2px 0;
+}
+.edu-badge {
+  font-family:'Cinzel', serif;
+  font-size:9px;
+  letter-spacing:0.1em;
+  color:var(--ochre);
+  text-transform:uppercase;
+}
+
+/* Upskilling */
+.upskill-list {
+  display:flex; flex-direction:column; gap:5px;
+}
+.us-item {
+  font-family:'Cormorant Garamond', serif;
+  font-size:13px;
+  font-style:italic;
+  color:var(--ink2);
+  padding:4px 0 4px 14px;
+  border-left:2px solid var(--sage);
+  background: rgba(85,98,72,0.04);
+}
+
+/* Languages */
+.lang-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:6px 0;
+  border-bottom:1px dotted rgba(100,65,20,0.15);
+}
+.lang-row:last-child { border-bottom:none; }
+.lang-name {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:14px;
+  color:var(--ink2);
+  font-style:italic;
+}
+.lang-level {
+  font-family:'Cinzel', serif;
+  font-size:9px;
+  letter-spacing:0.12em;
+  color:var(--ochre);
+  text-transform:uppercase;
+  flex-shrink:0;
+}
+.lang-icon {
+  font-style:normal;
+  font-size:13px;
+  margin-right:6px;
+  vertical-align:middle;
+  line-height:1;
+  display:inline-block;
+}
+
+/* Interests */
+.interests-cloud {
+  display:flex; flex-wrap:wrap; gap:5px;
+}
+.int-chip {
+  font-family:'Cormorant Garamond', serif;
+  font-size:12px;
+  font-style:italic;
+  color:var(--sepia);
+  padding:3px 9px;
+  border:1px solid rgba(100,65,20,0.16);
+  border-radius:0;
+  background: rgba(100,65,20,0.04);
+}
+
+/* Certification ribbon */
+.cert-entry {
+  padding:8px 12px;
+  border-left:3px solid var(--sage);
+  margin-bottom:7px;
+  background:rgba(85,98,72,0.04);
+}
+.cert-name {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:12.5px; font-style:italic;
+  color:var(--ink2);
+}
+.cert-meta {
+  font-family:'Cinzel', serif;
+  font-size:8.5px;
+  color:var(--sage);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  margin-top:2px;
+}
+
+/* Availability chip */
+.availability-chip {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 12px;
+  border:1px solid rgba(85,98,72,0.3);
+  background:rgba(85,98,72,0.06);
+}
+.avail-dot {
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--sage);
+  box-shadow:0 0 6px rgba(85,98,72,0.6);
+}
+.avail-text {
+  font-family:'IM Fell DW Pica', serif;
+  font-size:12.5px; font-style:italic;
+  color:var(--sepia);
+}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+footer {
+  position:relative; z-index:10;
+  width:100%;
+  padding:20px 80px;
+  border-top:1px solid rgba(100,65,20,0.18);
+  background:rgba(100,65,20,0.03);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:12px;
+}
+.footer-script {
+  font-family:'Dancing Script', cursive;
+  font-size:18px;
+  color:var(--ink3);
+  font-weight:600;
+  opacity:0.5;
+}
+.footer-ornaments {
+  display:flex; gap:10px; align-items:center;
+  font-size:18px; color:var(--ochre); opacity:0.35;
+  letter-spacing:0.15em;
+}
+.footer-year {
+  font-family:'Cinzel', serif;
+  font-size:10px;
+  letter-spacing:0.25em;
+  color:var(--sepia);
+  opacity:0.45;
+}
+
+/* ══════════════════════════════════════════════
+   SCROLLED PARCHMENT TOP + BOTTOM
+══════════════════════════════════════════════ */
+.scroll-edge-top, .scroll-edge-bottom {
+  width:100%; height:22px;
+  position:relative; z-index:20;
+  background: linear-gradient(180deg, var(--p3) 0%, var(--p2) 40%, transparent 100%);
+}
+.scroll-edge-bottom {
+  background: linear-gradient(0deg, var(--p3) 0%, var(--p2) 40%, transparent 100%);
+}
+
+/* torn/irregular top edge */
+.torn-edge {
+  width:100%; height:14px;
+  background:var(--p2);
+  clip-path: polygon(
+    0% 100%, 0.8% 30%, 1.8% 90%, 3% 10%, 4.5% 80%,
+    6% 5%, 7.5% 85%, 9% 20%, 10.5% 75%, 12% 0%,
+    13.5% 90%, 15% 30%, 16.5% 80%, 18% 5%,
+    19.5% 70%, 21% 15%, 22.5% 85%, 24% 25%,
+    25.5% 70%, 27% 10%, 28.5% 80%, 30% 20%,
+    31.5% 75%, 33% 5%, 34.5% 90%, 36% 30%,
+    37.5% 65%, 39% 10%, 40.5% 80%, 42% 25%,
+    43.5% 70%, 45% 0%, 46.5% 90%, 48% 20%,
+    49.5% 75%, 51% 15%, 52.5% 85%, 54% 30%,
+    55.5% 65%, 57% 5%, 58.5% 80%, 60% 20%,
+    61.5% 75%, 63% 10%, 64.5% 85%, 66% 25%,
+    67.5% 70%, 69% 0%, 70.5% 90%, 72% 30%,
+    73.5% 65%, 75% 10%, 76.5% 80%, 78% 20%,
+    79.5% 75%, 81% 5%, 82.5% 90%, 84% 30%,
+    85.5% 65%, 87% 10%, 88.5% 80%, 90% 25%,
+    91.5% 70%, 93% 5%, 94.5% 85%, 96% 20%,
+    97.5% 75%, 99% 15%, 100% 85%, 100% 100%
+  );
+  position:relative; z-index:20;
+}
+
+/* ══════════════════════════════════════════════
+   PRINT / RESPONSIVE
+══════════════════════════════════════════════ */
+@media print {
+  body { background:white; }
+  .page { box-shadow:none; }
+}
+
+/* ── TABLET (max 1024px) ── */
+@media (max-width:1024px) {
+  .header { padding: 40px 48px 28px; gap: 28px; }
+  .body-grid { grid-template-columns: 180px 1fr 210px; }
+  .body-grid::before { left: 180px; }
+  .body-grid::after  { right: 210px; }
+  .main-col { padding: 28px 28px; }
+  .left-col { padding: 28px 18px; }
+  .right-col { padding: 28px 16px 28px 20px; }
+  .name-script { font-size: 48px; }
+}
+
+/* ── MOBILE (max 768px) ── */
+@media (max-width:768px) {
+  /* Header: stack to single column */
+  .header {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 20px 24px;
+    text-align: center;
+  }
+  .header-left { align-items: center; }
+  .header-stats { align-items: center; }
+  .header-right { align-items: center; }
+
+  .name-script { font-size: 40px; }
+  .name-subtitle { font-size: 9px; letter-spacing: 0.22em; }
+
+  .contact-row { 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 8px; 
+  }
+
+  /* Postmark + location side by side on mobile */
+  .header-right {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .location-block { text-align: left; }
+
+  /* Body: stack all three columns vertically */
+  .body-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .body-grid::before,
+  .body-grid::after { display: none; }
+
+  /* Left column: horizontal metric strip */
+  .left-col {
+    padding: 24px 20px;
+    gap: 20px;
+  }
+  .metric-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .sector-tags {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  /* Timeline stays vertical but compact */
+  .timeline::before { left: 6px; }
+  .tl-dot { width: 12px; height: 12px; }
+
+  /* Main column */
+  .main-col {
+    padding: 24px 20px;
+    border-top: 1px solid rgba(100,65,20,0.15);
+  }
+  .summary-text { font-size: 14px; }
+  .exp-bullets li { font-size: 13.5px; }
+
+  /* Value props: single column on small screens */
+  .vp-grid { grid-template-columns: 1fr; gap: 8px; }
+
+  /* Right column */
+  .right-col {
+    padding: 24px 20px;
+    border-top: 1px solid rgba(100,65,20,0.15);
+    gap: 18px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 16px 20px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  /* Corner flourishes shrink on mobile */
+  .corner { width: 100px; height: 100px; }
+  .frame-border { inset: 8px; }
+}
+
+/* ── SMALL MOBILE (max 480px) ── */
+@media (max-width:480px) {
+  .header { padding: 20px 14px 20px; }
+  .name-script { font-size: 32px; }
+  .header-tagline { font-size: 13px; }
+  .stat-line { font-size: 12.5px; }
+  .contact-row { gap: 6px; }
+
+  .metric-strip { grid-template-columns: 1fr 1fr; }
+  .metric-num { font-size: 20px; }
+
+  .sector-tags { grid-template-columns: 1fr; }
+
+  .main-col, .left-col, .right-col { padding: 18px 14px; }
+
+  .exp-role { font-size: 13px; }
+  .exp-company { font-size: 16px; }
+  .exp-bullets li { font-size: 13px; }
+  .summary-text { font-size: 13.5px; }
+
+  .vp-grid { grid-template-columns: 1fr; }
+
+  .corner { width: 70px; height: 70px; }
+
+  .postmark { width: 80px; height: 96px; padding: 8px 5px; }
+
+  footer { padding: 14px 14px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ░░ CORNER FLOURISHES SVG ░░ -->
+  <div class="deco-layer">
+    <!-- TL corner -->
+    <svg class="corner corner-tl" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,170 Q10,10 170,10" stroke="#6b4c24" stroke-width="1.2" fill="none"/>
+      <path d="M20,170 Q20,20 170,20" stroke="#6b4c24" stroke-width="0.6" fill="none" opacity="0.5"/>
+      <path d="M10,170 Q10,10 170,10 Q100,50 50,140 Q30,100 60,80 Q80,60 100,40" stroke="#a07020" stroke-width="0.8" fill="none" opacity="0.4"/>
+      <!-- floral elements -->
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#a07020" stroke-width="1"/>
+      <path d="M10,6 Q14,10 10,14 Q6,10 10,6Z" fill="#a07020" opacity="0.3"/>
+      <path d="M6,10 Q10,14 14,10 Q10,6 6,10Z" fill="#a07020" opacity="0.3"/>
+      <!-- scrollwork -->
+      <path d="M30,10 Q50,30 30,50 Q10,30 30,10Z" stroke="#6b4c24" stroke-width="0.7" fill="none" opacity="0.3"/>
+      <path d="M10,30 Q30,50 50,30" stroke="#6b4c24" stroke-width="0.7" fill="none" opacity="0.25"/>
+      <path d="M40,10 Q80,10 80,50 Q80,80 50,80 Q20,80 20,50 Q20,30 40,30" stroke="#a07020" stroke-width="0.5" fill="none" opacity="0.2"/>
+      <!-- feather/quill hint -->
+      <path d="M15,165 Q25,120 50,80 Q60,65 75,55" stroke="#6b4c24" stroke-width="1" fill="none" opacity="0.4" stroke-linecap="round"/>
+      <path d="M15,165 Q20,130 35,100" stroke="#6b4c24" stroke-width="0.5" fill="none" opacity="0.25"/>
+      <path d="M15,165 Q30,145 50,120" stroke="#6b4c24" stroke-width="0.5" fill="none" opacity="0.2"/>
+    </svg>
+    <svg class="corner corner-tr" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,170 Q10,10 170,10" stroke="#6b4c24" stroke-width="1.2" fill="none"/>
+      <path d="M20,170 Q20,20 170,20" stroke="#6b4c24" stroke-width="0.6" fill="none" opacity="0.5"/>
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#a07020" stroke-width="1"/>
+      <path d="M10,6 Q14,10 10,14 Q6,10 10,6Z" fill="#a07020" opacity="0.3"/>
+      <path d="M6,10 Q10,14 14,10 Q10,6 6,10Z" fill="#a07020" opacity="0.3"/>
+      <path d="M30,10 Q50,30 30,50 Q10,30 30,10Z" stroke="#6b4c24" stroke-width="0.7" fill="none" opacity="0.3"/>
+      <path d="M15,165 Q25,120 50,80 Q60,65 75,55" stroke="#6b4c24" stroke-width="1" fill="none" opacity="0.4" stroke-linecap="round"/>
+    </svg>
+    <svg class="corner corner-bl" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,170 Q10,10 170,10" stroke="#6b4c24" stroke-width="1.2" fill="none"/>
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#a07020" stroke-width="1"/>
+      <path d="M10,6 Q14,10 10,14 Q6,10 10,6Z" fill="#a07020" opacity="0.3"/>
+      <path d="M6,10 Q10,14 14,10 Q10,6 6,10Z" fill="#a07020" opacity="0.3"/>
+      <path d="M30,10 Q50,30 30,50 Q10,30 30,10Z" stroke="#6b4c24" stroke-width="0.7" fill="none" opacity="0.3"/>
+      <path d="M15,165 Q25,120 50,80 Q60,65 75,55" stroke="#6b4c24" stroke-width="1" fill="none" opacity="0.4" stroke-linecap="round"/>
+    </svg>
+    <svg class="corner corner-br" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10,170 Q10,10 170,10" stroke="#6b4c24" stroke-width="1.2" fill="none"/>
+      <circle cx="10" cy="10" r="4" fill="none" stroke="#a07020" stroke-width="1"/>
+      <path d="M10,6 Q14,10 10,14 Q6,10 10,6Z" fill="#a07020" opacity="0.3"/>
+      <path d="M6,10 Q10,14 14,10 Q10,6 6,10Z" fill="#a07020" opacity="0.3"/>
+      <path d="M15,165 Q25,120 50,80 Q60,65 75,55" stroke="#6b4c24" stroke-width="1" fill="none" opacity="0.4" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Botanical watermark — centre -->
+    <svg style="position:absolute;top:30%;left:35%;width:340px;height:340px;opacity:0.032;transform:rotate(-10deg);" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100,180 Q60,120 40,60 Q80,80 100,120 Q120,80 160,60 Q140,120 100,180Z" fill="#3d2910"/>
+      <path d="M100,170 Q70,130 55,80 Q85,95 100,130 Q115,95 145,80 Q130,130 100,170Z" fill="#3d2910"/>
+      <path d="M100,100 L100,180" stroke="#3d2910" stroke-width="2"/>
+      <path d="M100,140 Q80,120 60,115" stroke="#3d2910" stroke-width="1" fill="none"/>
+      <path d="M100,140 Q120,120 140,115" stroke="#3d2910" stroke-width="1" fill="none"/>
+      <path d="M100,120 Q85,105 70,100" stroke="#3d2910" stroke-width="1" fill="none"/>
+      <path d="M100,120 Q115,105 130,100" stroke="#3d2910" stroke-width="1" fill="none"/>
+    </svg>
+
+    <!-- Ink splatter blobs — subtle -->
+    <svg style="position:absolute;top:18%;right:5%;width:60px;height:60px;opacity:0.06;transform:rotate(30deg);" viewBox="0 0 60 60">
+      <ellipse cx="30" cy="30" rx="22" ry="14" fill="#1c1005"/>
+      <ellipse cx="44" cy="22" rx="6" ry="4" fill="#1c1005" transform="rotate(-20,44,22)"/>
+      <circle cx="50" cy="34" r="3" fill="#1c1005"/>
+      <circle cx="16" cy="42" r="2" fill="#1c1005"/>
+    </svg>
+    <svg style="position:absolute;bottom:22%;left:8%;width:44px;height:44px;opacity:0.05;transform:rotate(-15deg);" viewBox="0 0 60 60">
+      <ellipse cx="30" cy="30" rx="18" ry="12" fill="#1c1005"/>
+      <circle cx="44" cy="22" r="4" fill="#1c1005"/>
+      <circle cx="18" cy="42" r="2.5" fill="#1c1005"/>
+    </svg>
+
+    <!-- Faint grid/manuscript lines — right area -->
+    <div style="position:absolute;top:80px;right:260px;width:220px;height:300px;opacity:0.045;background-image:linear-gradient(#1c1005 1px,transparent 1px),linear-gradient(90deg,#1c1005 1px,transparent 1px);background-size:20px 20px;transform:rotate(2deg);pointer-events:none;"></div>
+
+    <div class="frame-border"></div>
+  </div>
+
+  <!-- ░░ TORN EDGE TOP ░░ -->
+  <div class="torn-edge"></div>
+  <div class="scroll-edge-top"></div>
+
+  <!-- ══════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════ -->
+  <header class="header">
+
+    <!-- Left -->
+    <div class="header-left">
+      <div class="header-tagline">Customer Experience &amp; Operations Specialist</div>
+      <div class="header-stats">
+        <div class="stat-line">2.5+ yrs · Amazon Customer Support</div>
+        <div class="stat-line">100+ cases resolved daily · ≥90% resolution</div>
+        <div class="stat-line">IIM-B Data Analytics · Digital Marketing</div>
+        <div class="stat-line">Howrah, West Bengal · Open to Remote</div>
+      </div>
+      <div style="margin-top:10px;">
+        <div class="availability-chip">
+          <div class="avail-dot"></div>
+          <div class="avail-text">Available · Immediate Joining</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centre -->
+    <div class="header-center">
+      <div class="name-top-ornament">✦ ✦ ✦</div>
+      <div class="name-script">Sharmistha Palui</div>
+      <div class="name-subtitle">Curriculum Vitæ &amp; Professional Portfolio</div>
+      <div class="header-divider"><span>✾</span></div>
+      <div class="contact-row">
+        <div class="contact-item"><span class="ci-icon">✉</span> <a href="mailto:rebapalui@gmail.com" style="color:inherit;text-decoration:none;">rebapalui@gmail.com</a></div>
+        <div class="contact-item"><span class="ci-icon">☏</span> +91 97481 37627</div>
+        <div class="contact-item"><span class="ci-icon">in</span> linkedin.com/in/sharmisthapalui</div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="header-right">
+      <div class="postmark">
+        <div class="pm-header">Resume · Dispatch</div>
+        <div class="pm-divider"></div>
+        <div class="pm-monogram">SP</div>
+        <div class="pm-divider"></div>
+        <div class="pm-year-line" id="pm-year"></div>
+        <div class="pm-location">Howrah · India</div>
+      </div>
+      <div class="location-block">
+        Howrah · West Bengal<br>
+        India — 711 XXX<br>
+        <span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:0.12em;opacity:0.7;" id="anno-domini"></span>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       3-COLUMN BODY
+  ══════════════════════════════════════════ -->
+  <div class="body-grid">
+
+    <!-- ═══ LEFT COLUMN ═══ -->
+    <div class="left-col">
+
+      <!-- Wax seal + profile -->
+      <div class="profile-block">
+        <div class="wax-seal"><span class="ws-text">SP</span></div>
+        <div class="profile-title">Sharmistha</div>
+        <div class="profile-tagline">
+          Voice of the customer.<br>
+          Engine of the process.
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div>
+        <div class="sec-label">Key Numbers</div>
+        <div class="metric-strip">
+          <div class="metric-item">
+            <div class="metric-num">2.5+</div>
+            <div class="metric-label">Years at Amazon</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">100+</div>
+            <div class="metric-label">Cases Daily</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">90%</div>
+            <div class="metric-label">Resolution Rate</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">50%</div>
+            <div class="metric-label">AHT Reduction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sectors -->
+      <div>
+        <div class="sec-label">Sectors</div>
+        <div class="sector-tags">
+          <div class="sector-tag">E-Commerce Operations</div>
+          <div class="sector-tag">Health &amp; Wearable Tech</div>
+          <div class="sector-tag">Food Delivery &amp; Logistics</div>
+          <div class="sector-tag">Customer Success</div>
+        </div>
+      </div>
+
+      <!-- Career Timeline -->
+      <div>
+        <div class="sec-label">Career Arc</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2022 – 2024</div>
+              <div class="tl-role">Sr. Customer Support</div>
+              <div class="tl-org">Amazon</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">2024</div>
+              <div class="tl-role">CX Specialist</div>
+              <div class="tl-org">Ultrahuman</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">Dec–Jan 2025</div>
+              <div class="tl-role">City Ops Analyst</div>
+              <div class="tl-org">Club Feast</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-year">Open</div>
+              <div class="tl-role">Next Chapter</div>
+              <div class="tl-org">Awaits…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ink ornament -->
+      <div class="ink-ornament">❦</div>
+
+    </div><!-- /left-col -->
+
+    <!-- ═══ MAIN COLUMN ═══ -->
+    <div class="main-col">
+
+      <!-- Professional Summary -->
+      <div class="main-sec">
+        <div class="sec-label">Professional Précis</div>
+        <div class="summary-block">
+          <div class="summary-text">
+            A seasoned customer operations professional with 2.5+ years honing the craft of resolution at scale — navigating high-volume, high-stakes interactions at Amazon whilst building process efficiency that became the team's gold standard. Equally fluent in empathy-led communication for health-sensitive contexts and data-driven operational diagnostics across city-scale delivery ecosystems. Carries an IIM-B analytics credential, a journalism master's in progress, and an instinct for turning customer friction into product insight.
+          </div>
+          <span class="summary-sign">— S. Palui</span>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="main-sec">
+        <div class="sec-label">Professional Engagements</div>
+
+        <!-- Amazon -->
+        <div class="exp-entry">
+          <div class="exp-header-row">
+            <div class="exp-role">Senior Customer Support Associate</div>
+            <div class="exp-period">Sep 2022 – Jun 2024</div>
+          </div>
+          <div class="exp-company">Amazon</div>
+          <ul class="exp-bullets">
+            <li>Managed 100+ seller and buyer interactions daily across voice, chat, and email — maintaining ≥90% first-contact resolution across 2.5 years of sustained high-volume throughput.</li>
+            <li>Redesigned personal workflow to achieve a 50% AHT reduction; methodology was formally adopted as the team-wide standard — later recognised with the Best Achiever Award, Q2 2023.</li>
+            <li>Handled complex B2B escalations involving account suspensions, policy violations, and cross-functional disputes — coordinating with fulfilment, compliance, and payments teams to achieve resolution without escalation.</li>
+            <li>Mentored 4+ junior associates, creating onboarding guides that compressed ramp-up time from 3 weeks to under 10 days.</li>
+          </ul>
+        </div>
+
+        <div class="exp-sep"><span>✦</span></div>
+
+        <!-- Ultrahuman -->
+        <div class="exp-entry">
+          <div class="exp-header-row">
+            <div class="exp-role">Customer Experience Specialist</div>
+            <div class="exp-period">Jun 2024 – Dec 2024</div>
+          </div>
+          <div class="exp-company">Ultrahuman</div>
+          <ul class="exp-bullets">
+            <li>Delivered empathetic, consultative support for a health-tech wearable — where tone and clinical accuracy carry equal weight, and user anxiety around biometric data demands careful framing.</li>
+            <li>Synthesised recurring user friction points into structured feedback reports delivered to product and marketing teams, directly influencing onboarding content revisions.</li>
+            <li>Adapted communication style dynamically across diverse user profiles — from tech-savvy early adopters to first-time wearable users navigating health data for the first time.</li>
+          </ul>
+        </div>
+
+        <div class="exp-sep"><span>✦</span></div>
+
+        <!-- Club Feast -->
+        <div class="exp-entry">
+          <div class="exp-header-row">
+            <div class="exp-role">City Operations Analyst</div>
+            <div class="exp-period">Dec 2024 – Jan 2025</div>
+          </div>
+          <div class="exp-company">Club Feast</div>
+          <ul class="exp-bullets">
+            <li>Monitored real-time delivery KPIs across city clusters — identified operational bottlenecks, delivery anomalies, and fulfilment gaps affecting customer satisfaction.</li>
+            <li>Coordinated with restaurant partners, delivery personnel, and logistics teams to resolve live service failures and minimise order-level complaints.</li>
+            <li>Mapped last-mile customer pain points and escalated patterns to management with data-backed recommendations, contributing to targeted retention improvements.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Value Props -->
+      <div class="main-sec">
+        <div class="sec-label">Value Propositions</div>
+        <div class="vp-grid">
+          <div class="vp-card">
+            <div class="vp-num">I.</div>
+            <div class="vp-text">2.5+ years at Amazon handling 100+ cases daily at ≥90% resolution — the volume, consistency, and rigour are proven.</div>
+          </div>
+          <div class="vp-card">
+            <div class="vp-num">II.</div>
+            <div class="vp-text">Process builder by instinct — I redesigned my own workflow for a 50% efficiency gain that became the team standard.</div>
+          </div>
+          <div class="vp-card">
+            <div class="vp-num">III.</div>
+            <div class="vp-text">Cross-sector CX experience: enterprise e-commerce, health-tech wearables, and city-scale food delivery ops.</div>
+          </div>
+          <div class="vp-card">
+            <div class="vp-num">IV.</div>
+            <div class="vp-text">Data-literate with an IIM-B analytics background — I bring structured thinking to customer insight, not just case resolution.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Philosophy -->
+      <div class="main-sec">
+        <div class="sec-label">Operating Philosophy</div>
+        <div class="philosophy-scroll">
+          <div class="phil-quote">"Efficiency is doing things right; effectiveness is doing the right things."</div>
+          <div class="phil-attr">— Peter Drucker &nbsp;·&nbsp; Core Operating Credo</div>
+        </div>
+      </div>
+
+      <!-- Achievement -->
+      <div class="main-sec">
+        <div class="sec-label">Distinction &amp; Recognition</div>
+        <div class="achievement-ribbon">
+          <div class="ach-body">
+            <div class="ach-title">Best Achiever Award</div>
+            <div class="ach-meta">Q2 2023 &nbsp;·&nbsp; Amazon Customer Operations</div>
+            <div class="ach-desc">Recognised for a 50% AHT reduction via personal workflow redesign — a method later adopted as the team-wide operational standard. A testament to the compounding value of systematic thinking applied at the individual level.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-col -->
+
+    <!-- ═══ RIGHT COLUMN ═══ -->
+    <div class="right-col">
+
+      <!-- Skill Bars -->
+      <div>
+        <div class="sec-label">Skill Mastery</div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>Case Resolution</span><span class="sb-pct">92%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>Empathic Communication</span><span class="sb-pct">88%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>Escalation Management</span><span class="sb-pct">85%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>Cross-func Collaboration</span><span class="sb-pct">82%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:82%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>Process Design</span><span class="sb-pct">80%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>VoC Analysis</span><span class="sb-pct">78%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>Data Reporting</span><span class="sb-pct">75%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>KPI Monitoring</span><span class="sb-pct">70%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="sb-header"><span>Team Mentoring</span><span class="sb-pct">65%</span></div>
+          <div class="sb-track"><div class="sb-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div>
+        <div class="sec-label">Tools of the Trade</div>
+        <div class="tools-wrap">
+          <span class="tool-pip">Seller Central</span>
+          <span class="tool-pip">Zendesk</span>
+          <span class="tool-pip">Freshdesk</span>
+          <span class="tool-pip">Live Chat</span>
+          <span class="tool-pip">Google Sheets</span>
+          <span class="tool-pip">Slack</span>
+          <span class="tool-pip">Notion</span>
+          <span class="tool-pip">MS Office</span>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <div class="sec-label">Education Log</div>
+        <div class="edu-entry">
+          <div class="edu-deg">Data Analytics</div>
+          <div class="edu-school">Metvy · IIM-B Backed · Cohort 26</div>
+          <div class="edu-badge">Jan–Mar 2024 · Certificate</div>
+        </div>
+        <div class="edu-entry">
+          <div class="edu-deg">MA — Journalism &amp; Mass Comm.</div>
+          <div class="edu-school">Chandigarh University</div>
+          <div class="edu-badge">Jun 2024 – Jul 2026 · Ongoing</div>
+        </div>
+        <div class="edu-entry">
+          <div class="edu-deg">CDMM — Digital Marketing</div>
+          <div class="edu-school">Digital Vidya</div>
+          <div class="edu-badge">Nov 2023 – May 2025 · Certified</div>
+        </div>
+        <div class="edu-entry">
+          <div class="edu-deg">BA History (Honours)</div>
+          <div class="edu-school">IGNOU</div>
+          <div class="edu-badge">Completed</div>
+        </div>
+      </div>
+
+      <!-- Certifications / Upskilling -->
+      <div>
+        <div class="sec-label">Currently Upskilling</div>
+        <div class="upskill-list">
+          <div class="us-item">Customer Success Strategy</div>
+          <div class="us-item">CRM Advanced Workflows</div>
+          <div class="us-item">CSAT &amp; NPS Frameworks</div>
+          <div class="us-item">SLA Management</div>
+          <div class="us-item">Operations Automation</div>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div>
+        <div class="sec-label">Languages</div>
+        <div class="lang-row">
+          <span class="lang-name"><span class="lang-icon">🇬🇧</span>English</span>
+          <span class="lang-level">Fluent</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name"><span class="lang-icon">🇧🇩</span>Bengali</span>
+          <span class="lang-level">Native</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name"><span class="lang-icon">🇮🇳</span>Hindi</span>
+          <span class="lang-level">Intermediate</span>
+        </div>
+      </div>
+
+      <!-- Interests -->
+      <div>
+        <div class="sec-label">Affinities &amp; Interests</div>
+        <div class="interests-cloud">
+          <span class="int-chip">Customer Psychology</span>
+          <span class="int-chip">Process Optimisation</span>
+          <span class="int-chip">Health &amp; Wellness Tech</span>
+          <span class="int-chip">Team Enablement</span>
+          <span class="int-chip">Behavioural Insight</span>
+          <span class="int-chip">Conflict Resolution</span>
+          <span class="int-chip">UX &amp; Product Thinking</span>
+          <span class="int-chip">Data Storytelling</span>
+          <span class="int-chip">Ops Automation</span>
+        </div>
+      </div>
+
+      <!-- Ornament -->
+      <div class="ink-ornament" style="font-size:22px;">⸻ ✦ ⸻</div>
+
+    </div><!-- /right-col -->
+
+  </div><!-- /body-grid -->
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer>
+    <div class="footer-script">Sharmistha Palui</div>
+    <div class="footer-ornaments">✦ · ✦ · ✦</div>
+    <div style="text-align:center;">
+      <div style="font-family:'IM Fell DW Pica',serif;font-style:italic;font-size:12px;color:var(--sepia);opacity:0.55;">
+        Customer Support &amp; Operations · <span id="footer-year"></span>
+      </div>
+    </div>
+    <div class="footer-ornaments">✦ · ✦ · ✦</div>
+    <div class="footer-year" id="footer-year-stamp"></div>
+  </footer>
+
+  <!-- ░░ SCROLL EDGE BOTTOM ░░ -->
+  <div class="scroll-edge-bottom"></div>
+  <div class="torn-edge" style="transform:scaleY(-1);margin-top:-1px;"></div>
+
+</div><!-- /page -->
+
+<script>
+  // Dynamic year — updates automatically each year
+  const yr = new Date().getFullYear();
+
+  // Roman numeral converter for ANNO DOMINI display
+  function toRoman(num) {
+    const vals = [1000,900,500,400,100,90,50,40,10,9,5,4,1];
+    const syms = ['M','CM','D','CD','C','XC','L','XL','X','IX','V','IV','I'];
+    let result = '';
+    for (let i = 0; i < vals.length; i++) {
+      while (num >= vals[i]) { result += syms[i]; num -= vals[i]; }
+    }
+    return result;
+  }
+
+  // Postmark year
+  const pmYear = document.getElementById('pm-year');
+  if (pmYear) pmYear.textContent = yr;
+
+  // Anno Domini block
+  const annoDomini = document.getElementById('anno-domini');
+  if (annoDomini) annoDomini.textContent = 'ANNO DOMINI · ' + toRoman(yr);
+
+  // Footer year (inline span)
+  const footerYear = document.getElementById('footer-year');
+  if (footerYear) footerYear.textContent = yr;
+
+  // Footer stamp
+  const footerStamp = document.getElementById('footer-year-stamp');
+  if (footerStamp) {
+    footerStamp.style.fontFamily = "'Cinzel', serif";
+    footerStamp.style.fontSize = "10px";
+    footerStamp.style.letterSpacing = "0.25em";
+    footerStamp.style.color = "var(--sepia)";
+    footerStamp.style.opacity = "0.45";
+    footerStamp.textContent = yr;
+  }
+</script>
+
+</body>
+</html>
